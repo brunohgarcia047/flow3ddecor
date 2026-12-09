@@ -1,0 +1,41 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: "Atualiza {{slug}} pelo painel"
+
+locale: pt
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+site_url: "/"
+display_url: "/"
+
+collections:
+  - name: "site"
+    label: "Site"
+    editor:
+      preview: false
+    files:
+      - name: "config"
+        label: "Preços, contato e modelos"
+        file: "content/config.json"
+        format: "json"
+        fields:
+          - { label: "WhatsApp (com 55 e DDD, só números)", name: "whatsapp", widget: "string" }
+          - { label: "Instagram (endereço completo, ex.: https://instagram.com/seuperfil)", name: "instagram", widget: "string", required: false }
+          - { label: "Preço do PLA (R$ por quilo)", name: "preco_pla_kg", widget: "number", value_type: "float", min: 0 }
+          - { label: "Preço do PETG (R$ por quilo)", name: "preco_petg_kg", widget: "number", value_type: "float", min: 0 }
+          - { label: "Custo da hora de máquina (R$)", name: "custo_hora", widget: "number", value_type: "float", min: 0, step: 0.01 }
+          - { label: "Margem de lucro (%)", name: "margem", widget: "number", value_type: "int", min: 0 }
+          - { label: "Título do topo (o que vier depois de | fica rosa)", name: "titulo", widget: "string" }
+          - { label: "Texto do topo", name: "subtitulo", widget: "text" }
+          - label: "Modelos disponíveis"
+            name: "modelos"
+            widget: "list"
+            summary: "{{fields.nome}}"
+            required: false
+            fields:
+              - { label: "Nome", name: "nome", widget: "string" }
+              - { label: "Foto da peça impressa", name: "foto", widget: "image" }
+              - { label: "Descrição curta", name: "descricao", widget: "string", required: false }
+              - { label: "Link do modelo (MakerWorld etc.)", name: "link", widget: "string", required: false }
