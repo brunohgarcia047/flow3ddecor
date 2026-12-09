@@ -33,7 +33,7 @@
     var custo = (g * kg) / 1000 + h * num(cfg.custo_hora);
     var total = custo * (1 + num(cfg.margem) / 100);
     $("total").textContent = brl(total);
-    var msg = "Olá! Vim pelo site da Flow 3D Decor e quero fazer uma encomenda.\n" +
+    var msg = "Olá! Vim pelo site da Flow 3decor e quero fazer uma encomenda.\n" +
       "Material: " + material + "\n" +
       "Tempo de impressão: " + (num($("horas").value)) + "h " + (num($("minutos").value)) + "min\n" +
       "Filamento: " + g + " g\n" +
@@ -43,7 +43,7 @@
   }
 
   function aplicar() {
-    var geral = waLink("Olá! Vim pelo site da Flow 3D Decor e gostaria de fazer um orçamento.");
+    var geral = waLink("Olá! Vim pelo site da Flow 3decor e gostaria de fazer um orçamento.");
     document.querySelectorAll("a.wa").forEach(function (a) {
       a.href = geral; a.target = "_blank"; a.rel = "noopener";
     });
@@ -67,7 +67,7 @@
       $("galeria").innerHTML = lista.map(function (m) {
         var img = safeUrl(m.foto);
         var link = safeUrl(m.link);
-        var pedir = waLink("Olá! Vim pelo site da Flow 3D Decor e quero encomendar: " + (m.nome || "") + (link ? "\n" + link : ""));
+        var pedir = waLink("Olá! Vim pelo site da Flow 3decor e quero encomendar: " + (m.nome || "") + (link ? "\n" + link : ""));
         return '<article class="model">' +
           (img ? '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(m.nome) + ' impresso em 3D">' : '<div class="ph">' + esc(m.nome) + '</div>') +
           '<h3>' + esc(m.nome) + '</h3>' +
